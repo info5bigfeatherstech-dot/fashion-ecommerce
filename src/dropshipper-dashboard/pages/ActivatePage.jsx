@@ -4,6 +4,7 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { AuthPageShell } from '../components/layout/AuthPageShell';
 import { dropshipperAuthService } from '../services/dropshipperAuthService';
+import { Eye, EyeOff } from 'lucide-react';
 
 function parseIdentifier(raw) {
   const value = String(raw || '').trim();
@@ -31,6 +32,8 @@ export const ActivatePage = () => {
   const [otp, setOtp] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [debugOtp, setDebugOtp] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -233,29 +236,49 @@ export const ActivatePage = () => {
               <label className="block text-xs font-semibold text-stone-700 mb-1">
                 Create password
               </label>
-              <Input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Min 8 characters"
-                disabled={loading}
-                className="bg-[#FAF7F2] border-[#EDE7DD] focus:border-[#D1A743]"
-                required
-              />
+              <div className="relative">
+                <Input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Min 8 characters"
+                  disabled={loading}
+                  className="bg-[#FAF7F2] border-[#EDE7DD] focus:border-[#D1A743] pr-10"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 transition-colors cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
             <div>
               <label className="block text-xs font-semibold text-stone-700 mb-1">
                 Confirm password
               </label>
-              <Input
-                type="password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-enter password"
-                disabled={loading}
-                className="bg-[#FAF7F2] border-[#EDE7DD] focus:border-[#D1A743]"
-                required
-              />
+              <div className="relative">
+                <Input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter password"
+                  disabled={loading}
+                  className="bg-[#FAF7F2] border-[#EDE7DD] focus:border-[#D1A743] pr-10"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                  aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 transition-colors cursor-pointer"
+                >
+                  {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
             <Button
               type="submit"

@@ -375,11 +375,11 @@ export const RegisterPage = ({ defaultView = 'landing' }) => {
                 PARTNER PROGRAM
               </span>
 
-              <h1 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-[#14120F]">
+              <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-[#14120F]">
                 Become a Dropshipper
               </h1>
 
-              <p className="text-sm sm:text-base text-stone-600 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed">
                 Sell FabUniqo products under your own name. Registration and payment happen on the partner portal. After approval, you activate the account and place orders on the dropship channel.
               </p>
             </div>

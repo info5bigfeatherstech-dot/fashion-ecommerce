@@ -5,7 +5,7 @@ import { Input } from '../components/ui/input';
 import { AuthPageShell } from '../components/layout/AuthPageShell';
 import { setDropshipperSession } from '../lib/api';
 import { dropshipperAuthService } from '../services/dropshipperAuthService';
-import { Sparkles } from 'lucide-react';
+import { Eye, EyeOff, Sparkles } from 'lucide-react';
 
 /**
  * Dropshipper portal login — email/phone + password created during activation.
@@ -19,6 +19,7 @@ export const LoginPage = () => {
     location.state?.email || location.state?.phone || ''
   );
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -106,15 +107,25 @@ export const LoginPage = () => {
             <label className="block text-xs font-semibold text-stone-700 mb-1">
               Password
             </label>
-            <Input
-              type="password"
-              required
-              autoComplete="current-password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#FAF7F2] border-[#EDE7DD] focus:border-[#D1A743]"
-            />
+            <div className="relative">
+              <Input
+                type={showPassword ? 'text' : 'password'}
+                required
+                autoComplete="current-password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full bg-[#FAF7F2] border-[#EDE7DD] focus:border-[#D1A743] pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 transition-colors cursor-pointer"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
 
           <Button
