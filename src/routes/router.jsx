@@ -52,7 +52,19 @@ const AdminReviewsGeneratedPage = lazy(() => import('./admin/AdminReviewsGenerat
 const AdminSettingsSectionPage = lazy(() => import('./admin/AdminSettingsSectionPage'))
 const AdminHeaderBadgesPage = lazy(() => import('./admin/AdminHeaderBadgesPage'))
 const AdminHeaderBadgeEditPage = lazy(() => import('./admin/AdminHeaderBadgeEditPage'))
+const AdminDropshippersPage = lazy(() => import('./admin/AdminDropshippersPage'))
 const AdminShell = lazy(() => import('@/features/admin/components/AdminShell').then((m) => ({ default: m.AdminShell })))
+
+// Dropshipper Dashboard
+const DropshipperLayout = lazy(() => import('@/dropshipper-dashboard/components/layout/Layout'))
+const DropshipperLoginPage = lazy(() => import('@/dropshipper-dashboard/pages/LoginPage'))
+const DropshipperRegisterPage = lazy(() => import('@/dropshipper-dashboard/pages/RegisterPage'))
+const DropshipperActivatePage = lazy(() => import('@/dropshipper-dashboard/pages/ActivatePage'))
+const DropshipperProductsPage = lazy(() => import('@/dropshipper-dashboard/pages/ProductsPage'))
+const DropshipperProductDetailPage = lazy(() => import('@/dropshipper-dashboard/pages/ProductDetailPage'))
+const DropshipperOrdersPage = lazy(() => import('@/dropshipper-dashboard/pages/OrdersPage'))
+const DropshipperCreateOrderPage = lazy(() => import('@/dropshipper-dashboard/pages/CreateOrderPage'))
+const DropshipperServiceabilityPage = lazy(() => import('@/dropshipper-dashboard/pages/ServiceabilityPage'))
 import { useAdminStore } from '@/features/admin/store'
 import { getSettingsDefaultPath } from '@/features/admin/config/nav'
 
@@ -93,6 +105,24 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
+  { path: '/dropshipper', element: <DropshipperRegisterPage defaultView="landing" /> },
+  { path: '/dropshipper/login', element: <DropshipperLoginPage /> },
+  { path: '/dropshipper/register', element: <DropshipperRegisterPage defaultView="apply" /> },
+  { path: '/dropshipper/activate', element: <DropshipperActivatePage /> },
+  { path: '/dropship', element: <Navigate to="/dropshipper/products" replace /> },
+  {
+    path: '/dropshipper',
+    element: <DropshipperLayout />,
+    errorElement: <RouteErrorBoundary />,
+    children: [
+      { path: 'products', element: <DropshipperProductsPage /> },
+      { path: 'products/:id', element: <DropshipperProductDetailPage /> },
+      { path: 'orders', element: <DropshipperOrdersPage /> },
+      { path: 'orders/create', element: <DropshipperCreateOrderPage /> },
+      { path: 'orders/serviceability', element: <DropshipperServiceabilityPage /> },
+      { path: '*', element: <Navigate to="products" replace /> },
+    ],
+  },
   { path: '/admin/login', element: <AdminLogin /> },
   {
     path: '/admin',
@@ -104,6 +134,7 @@ export const router = createBrowserRouter([
       { path: 'orders', element: <AdminOrdersPage /> },
       { path: 'returns', element: <AdminReturnsPage /> },
       { path: 'rto', element: <AdminRtoPage /> },
+      { path: 'dropshippers', element: <AdminDropshippersPage /> },
       { path: 'products', element: <AdminProductsPage /> },
       { path: 'archived', element: <AdminArchivedPage /> },
       { path: 'analytics', element: <AdminAnalyticsPage /> },

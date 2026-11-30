@@ -528,6 +528,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Shipping Info', href: '/policies/shipping-policy' },
       { label: 'Returns & Exchanges', href: '/policies/return-refund' },
       { label: 'Track Order', href: '/account/orders' },
+      { label: 'Become a Dropshipper', href: '/dropshipper' },
     ],
   },
   {

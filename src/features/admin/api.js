@@ -263,3 +263,5 @@ export {
   uploadAdminShipmozoLabelLogo,
   deleteAdminShipmozoLabelLogo,
 } from './api/settings'
+
+export * from './api/dropshippers'

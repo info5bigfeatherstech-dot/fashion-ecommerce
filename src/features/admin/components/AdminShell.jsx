@@ -53,6 +53,7 @@ const NAV_ICONS = {
   orders: Package,
   returns: RotateCcw,
   rto: Truck,
+  dropshippers: Users,
   products: Package,
   archived: Archive,
   analytics: BarChart3,
