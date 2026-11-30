@@ -1,4 +1,10 @@
 @import "tailwindcss" source(none);
+
+@theme {
+  --font-sans: var(--font-ui);
+  --font-serif: var(--font-display);
+}
+
 @source "../features/admin/components/product-form";
 @source "../features/admin/components/AdminProductModal.jsx";
 @source "../components/common/AppInstallNotification.jsx";

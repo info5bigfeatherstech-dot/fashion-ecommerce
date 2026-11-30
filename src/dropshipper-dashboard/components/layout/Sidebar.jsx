@@ -156,17 +156,17 @@ export const Sidebar = () => {
                       className={({ isActive }) =>
                         `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                           isActive || isAllOrdersActive
-                            ? 'bg-[#14120F] text-[#D1A743] font-bold shadow-sm'
+                            ? 'bg-amber-50/90 text-[#14120F] border border-[#D1A743]/45 font-bold shadow-2xs'
                             : 'text-stone-600 hover:text-[#14120F] hover:bg-stone-100/80'
                         }`
                       }
                     >
-                      <ListOrdered className="w-4 h-4 shrink-0" />
+                      <ListOrdered className={`w-4 h-4 shrink-0 ${isAllOrdersActive ? 'text-[#D1A743]' : ''}`} />
                       <span className="flex-1">All Orders</span>
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold transition-all ${
                           isAllOrdersActive
-                            ? 'bg-[#2b2723] text-[#D1A743]'
+                            ? 'bg-[#D1A743]/20 text-[#8C6B1F]'
                             : 'bg-stone-100 text-stone-500'
                         }`}
                       >
@@ -180,17 +180,17 @@ export const Sidebar = () => {
                       className={({ isActive }) =>
                         `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                           isActive || isCreateOrderActive
-                            ? 'bg-[#14120F] text-[#D1A743] font-bold shadow-sm'
+                            ? 'bg-amber-50/90 text-[#14120F] border border-[#D1A743]/45 font-bold shadow-2xs'
                             : 'text-stone-600 hover:text-[#14120F] hover:bg-stone-100/80'
                         }`
                       }
                     >
-                      <PlusCircle className="w-4 h-4 shrink-0" />
+                      <PlusCircle className={`w-4 h-4 shrink-0 ${isCreateOrderActive ? 'text-[#D1A743]' : ''}`} />
                       <span className="flex-1">Create Order</span>
                       <span
                         className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${
                           isCreateOrderActive
-                            ? 'bg-[#2b2723] text-[#D1A743]'
+                            ? 'bg-emerald-100 text-emerald-800'
                             : 'bg-emerald-50 text-emerald-700'
                         }`}
                       >
@@ -204,17 +204,17 @@ export const Sidebar = () => {
                       className={({ isActive }) =>
                         `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                           isActive || isServiceabilityActive
-                            ? 'bg-[#14120F] text-[#D1A743] font-bold shadow-sm'
+                            ? 'bg-amber-50/90 text-[#14120F] border border-[#D1A743]/45 font-bold shadow-2xs'
                             : 'text-stone-600 hover:text-[#14120F] hover:bg-stone-100/80'
                         }`
                       }
                     >
-                      <Truck className="w-4 h-4 shrink-0" />
+                      <Truck className={`w-4 h-4 shrink-0 ${isServiceabilityActive ? 'text-[#D1A743]' : ''}`} />
                       <span className="flex-1">Serviceability</span>
                       <span
                         className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${
                           isServiceabilityActive
-                            ? 'bg-[#2b2723] text-[#D1A743]'
+                            ? 'bg-amber-100 text-amber-800'
                             : 'bg-amber-50 text-amber-700'
                         }`}
                       >

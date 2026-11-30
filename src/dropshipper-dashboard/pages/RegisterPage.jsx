@@ -340,8 +340,13 @@ export const RegisterPage = ({ defaultView = 'landing' }) => {
 
   const formattedAmount = amount != null ? `₹${Number(amount).toLocaleString('en-IN')}` : '₹800';
 
+  const isSubView = !done && (view === 'apply' || view === 'status');
+
   return (
-    <AuthPageShell>
+    <AuthPageShell
+      backTo={isSubView ? '/dropshipper' : '/'}
+      backLabel={isSubView ? 'Back to Program Overview' : 'Back to FabUniqo Store'}
+    >
       <div className="pb-20">
         {/* Global Error Banner */}
         {error ? (
@@ -497,28 +502,6 @@ export const RegisterPage = ({ defaultView = 'landing' }) => {
             ══════════════════════════════════════════════════════════════════════ */}
         {view === 'apply' && !done && (
           <div className="space-y-8">
-            {/* Top Navigation Bar: Back to Overview */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#EDE7DD]">
-              <button
-                type="button"
-                onClick={() => {
-                  navigate('/dropshipper');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 hover:text-[#14120F] transition-colors group cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4 text-[#D1A743] group-hover:-translate-x-0.5 transition-transform" />
-                <span>Back to Program Overview</span>
-              </button>
-
-              <div className="flex items-center gap-3">
-                <span className="text-xs text-stone-500">Annual Subscription:</span>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-[#8C6B1F] border border-amber-200">
-                  {formattedAmount} / {years} Year
-                </span>
-              </div>
-            </div>
-
             {/* Form Header */}
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h1 className="text-2xl sm:text-4xl font-serif font-bold text-[#14120F]">
@@ -1073,21 +1056,8 @@ export const RegisterPage = ({ defaultView = 'landing' }) => {
             VIEW 3: APPLICATION STATUS CHECKER
             ══════════════════════════════════════════════════════════════════════ */}
         {view === 'status' && !done && (
-          <div className="max-w-3xl mx-auto space-y-8">
-            {/* Top Navigation Bar: Back to Overview */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#EDE7DD]">
-              <button
-                type="button"
-                onClick={() => {
-                  navigate('/dropshipper');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 hover:text-[#14120F] transition-colors group cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4 text-[#D1A743] group-hover:-translate-x-0.5 transition-transform" />
-                <span>Back to Program Overview</span>
-              </button>
-
+          <div className="max-w-3xl mx-auto space-y-6">
+            <div className="flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => {
