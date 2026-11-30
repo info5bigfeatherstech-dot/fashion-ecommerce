@@ -129,7 +129,7 @@ export const ActivatePage = () => {
   };
 
   return (
-    <AuthPageShell className="flex items-center justify-center min-h-screen">
+    <AuthPageShell>
       <div className="max-w-md mx-auto w-full space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-[#EDE7DD]">
         <div className="text-center">
           <h1 className="text-2xl font-serif font-bold text-[#14120F]">

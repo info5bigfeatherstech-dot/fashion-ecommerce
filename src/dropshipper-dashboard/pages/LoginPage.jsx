@@ -66,8 +66,8 @@ export const LoginPage = () => {
   };
 
   return (
-    <AuthPageShell className="flex items-center justify-center min-h-screen">
-      <div className="max-w-md mx-auto w-full space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-[#EDE7DD]">
+    <AuthPageShell>
+      <div className="max-w-md mx-auto w-full mt-4 sm:mt-8 space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-[#EDE7DD]">
         <div className="text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#14120F] text-[#D1A743] border border-[#EDE7DD] shadow-sm mb-3">
             <Sparkles className="w-7 h-7" />
