@@ -861,7 +861,7 @@ export function ChatWidget() {
                 sender: 'bot',
                 text: data.text || (isHi
                   ? 'Aapke account ke orders neeche diye gaye hain. Kripya us order par click karein jiska live Return & Refund status check karna hai:'
-                  : 'Here are the recent orders from your account. Please click an order card below to check its live return & refund status from our database:'),
+                  : 'Here are the recent orders from your account. Please click an order card below to check its live return & refund status:'),
                 type: 'RETURN_ORDERS_SELECT',
                 orders: data.orders,
               },
@@ -901,7 +901,7 @@ export function ChatWidget() {
                 sender: 'bot',
                 text: data?.text || (isHi
                   ? 'Live return aur refund status check karne ke liye kripya apna Order ID (jaise #1024 ya FAB-ECOMM-...) likhein:'
-                  : 'Please enter your Order ID (e.g. #1024 or FAB-ECOMM-...) to check live return & refund status from the database:'),
+                  : 'Please enter your Order ID (e.g. #1024 or FAB-ECOMM-...) to check live return & refund status:'),
                 redirectUrl: data?.redirectUrl || '/account/orders',
                 redirectLabel: data?.redirectLabel || (isHi ? 'Apne Orders pe Jayein' : 'Go to My Orders'),
               },
@@ -921,7 +921,7 @@ export function ChatWidget() {
               sender: 'bot',
               text: isHi
                 ? 'Live return aur refund status check karne ke liye kripya apna Order ID (jaise #1024) neeche likhein:'
-                : 'Please enter your Order ID (e.g. #1024) to check your live return and refund status from the database:',
+                : 'Please enter your Order ID (e.g. #1024) to check your live return and refund status:',
             },
           ]);
           setQuickPills([
@@ -969,8 +969,8 @@ export function ChatWidget() {
             id: `b_${Date.now()}`,
             sender: 'bot',
             text: isHi
-              ? 'Kripya apna Order ID (jaise #FAB-ECOMM-187286) neeche likhein taaki hum database me delivery status verify karke aapki sahayata kar sakein:'
-              : 'Please type your Order ID (e.g. #FAB-ECOMM-187286) below so we can verify the delivery status in our database and assist you:',
+              ? 'Kripya apna Order ID (jaise #FAB-ECOMM-187286) neeche likhein taaki hum delivery status verify karke aapki sahayata kar sakein:'
+              : 'Please type your Order ID (e.g. #FAB-ECOMM-187286) below so we can verify the delivery status and assist you:',
           },
         ]);
         setQuickPills([
@@ -1982,7 +1982,7 @@ export function ChatWidget() {
           {
             id: `deliv_p_${Date.now()}`,
             sender: 'bot',
-            text: data.text || 'Please enter your Order ID (e.g. #FAB-ECOMM-187286) to verify delivery status in our database:',
+            text: data.text || 'Please enter your Order ID (e.g. #FAB-ECOMM-187286) to verify delivery status:',
           },
         ]);
         setQuickPills([
